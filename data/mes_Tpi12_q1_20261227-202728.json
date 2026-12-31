@@ -1,0 +1,25 @@
+{
+ "qubit": "Q1",
+ "utc_start": "2026-12-27T20:27:28.329720+00:00",
+ "utc_end": "2026-12-27T20:29:11.670260+00:00",
+ "csv": "mes_Tpi12_q1_20261227-202728.csv",
+ "t_pi_expected_ns": 203.52319978832824,
+ "settings": {
+  "fr_file": "fit_fr_q1_20261227-201013.json",
+  "fr_if_hz": -233384631,
+  "f01_file": "fit_f01_q1_20261227-201106.json",
+  "f01_if_hz": 70141010,
+  "tpi_file": "fit_Tpi_q1_20261227-201343.json",
+  "pi_01_ns": 204,
+  "pi_01_amp_scale": 0.4994614968969161,
+  "f12_file": "fit_f12_q1_20261227-202637.json",
+  "f12_if_hz": -225219063,
+  "drive_amp_scale": 0.354,
+  "t_min_ns": 16,
+  "t_max_ns": 2000,
+  "t_step_ns": 8,
+  "n_points": 249,
+  "n_avg": 500,
+  "wait_ns": 400000
+ }
+}
