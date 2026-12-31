@@ -1,0 +1,10 @@
+# personal access tokens: never publish
+Tokens.txt
+
+# Python environment and temporary files
+.venv/
+__pycache__/
+*.pyc
+
+# local archive
+old/

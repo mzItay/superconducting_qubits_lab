@@ -125,7 +125,7 @@ with open(output_path + ".json", "w") as file:
 # ---------------------------------------------------------------- plots
 plt.style.use("lab.mplstyle")
 # 1) every shot on the I-Q plane, drawn in turn so that neither cloud hides the other
-fig, ax = plt.subplots(figsize=(5.5, 5))
+fig, ax = plt.subplots(figsize=(7, 6))
 I_all = np.column_stack([I_rest, I_pi]).ravel()
 Q_all = np.column_stack([Q_rest, Q_pi]).ravel()
 colors = np.tile(["C0", "C1"], n_shots)
@@ -140,9 +140,10 @@ ax.axline(threshold_point, threshold_point + [-direction[1], direction[0]], colo
           ls="--", label="Threshold")
 ax.set_xlabel("$I$ (µV)")
 ax.set_ylabel("$Q$ (µV)")
+ax.margins(0.01)  # little empty space around the points
 ax.set_aspect("equal", adjustable="datalim")
 ax.set_title(f"{qubit} single-shot readout in the I-Q plane")
-fig.legend(loc="outside lower center", ncols=2)
+fig.legend(loc="outside lower center", ncols=3)
 fig.savefig(output_path + "_IQ.png")
 
 # 2) the same shots along the line joining the centers
