@@ -1,0 +1,28 @@
+[project]
+name = "my-iqcc-project"
+version = "0.1.0"
+description = "Measurements and fits of a superconducting transmon qubit on the Qolab processor of the IQCC"
+readme = "README.md"
+requires-python = ">=3.15"
+dependencies = [
+    "ipykernel>=7.4.0",
+    "iqcc-cloud-client[all]>=0.24.0",
+    "matplotlib>=3.11.2",
+    "numpy>=2.5.5",
+    "pandas>=3.1.2",
+    "qualang-tools>=0.24.0",
+    "scipy>=1.18.1",
+    "xarray>=2025.6.1",
+]
+
+[project.scripts]
+my-iqcc-project = "my_iqcc_project:main"
+
+[build-system]
+requires = ["uv_build>=0.13.15,<0.14.0"]
+build-backend = "uv_build"
+
+[tool.uv.workspace]
+members = [
+    "my-iqcc-project",
+]

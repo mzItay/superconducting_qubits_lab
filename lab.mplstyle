@@ -1,0 +1,32 @@
+# The look of all figures. Each script loads it with plt.style.use("lab.mplstyle").
+#
+# Colors: C0 blue, C1 orange, C2 dark green. They also differ in brightness, so they stay
+# different in a grayscale print. Everywhere:
+#   C0 circles     |0>, drive off, even N, or the only data in the figure
+#   C1 squares     |1>, drive on, odd N
+#   C2 triangles   |2>
+#   black lines    fits, always in front of the points
+#   gray lines     references (thin; dotted or dashed)
+axes.prop_cycle: cycler('color', ['2F6DB5', 'E07B39', '0B4F3A'])
+
+# All figures are about 7 inches wide, so the text has the same size in all of them
+figure.figsize: 7, 4.5
+figure.constrained_layout.use: True
+savefig.dpi: 200
+
+# A serif font that matches the formulas, and a LaTeX report
+font.family: STIXGeneral
+mathtext.fontset: stix
+font.size: 13
+axes.titlesize: 14
+legend.fontsize: 11
+legend.framealpha: 0.9
+
+lines.linewidth: 1.3
+lines.markersize: 3.5
+
+xtick.direction: in
+ytick.direction: in
+xtick.top: True
+ytick.right: True
+axes.formatter.useoffset: False
