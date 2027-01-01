@@ -147,8 +147,12 @@ No access to the processor is needed for this.
 | 15 | \|1⟩–\|2⟩ Hahn echo | `fit_12.py data/mes_12_T2echo_q1_20261227-203721.csv` | `fit_12_T2echo_q1_20261227-203721.png` |
 | - | \|1⟩–\|2⟩ π-pulse fidelity | `fit_12.py data/mes_12_fid_q1_20261227-203827.csv` | `fit_12_fid_q1_20261227-203827.png` |
 
-Figures 1 and 2 are diagrams of the setup, drawn in the paper itself. The numbers in the tables and the text come from the
-`fit_*.json` files, and the settings in Table I from the `mes_*.json` files.
+Figures 1 and 2 are diagrams of the setup, drawn in the paper itself. The fitted numbers in the tables and the text come
+from the `fit_*.json` files, and the settings in Table I from the `mes_*.json` files. Other numbers are calculated from
+these and are not saved in a file: the durations and ratios for Shor's algorithm, the pure-dephasing times, the losses per
+π pulse expected from the decay times, the expected width of the f01 peak, the frequency splits and the faster
+\|1⟩–\|2⟩ drive expected from the transmon Hamiltonian, and the decay of the long \|1⟩–\|2⟩ Rabi oscillations relative
+to the population in \|1⟩ and \|2⟩.
 
 Without a file name, a fit takes the newest measurement of its kind in `data/`. To redraw the figures of this run
 after measuring again, name the file as for `fit_12.py`.
@@ -202,8 +206,9 @@ Then run each fit before the next measurement, in this order:
 5.2 GHz for the drive.
 
 **Fit quality** is in the `fit_*.json` of every curve fit: a good fit has `chi2_red` near 1 and `p_value` above about 0.05. For
-the resonator the p-value is near 0, because the dip is not exactly a Lorentzian. Errors are one standard
-error (1σ).
+the resonator the p-value is near 0, because the dip is not exactly a Lorentzian. In the run in `data/`, three fits on the
+\|1⟩–\|2⟩ transition are also below 0.05: the lifetime of \|2⟩ (0.0056), the Ramsey fringes (0.026) and the long Rabi
+oscillations (0.042). Errors are one standard error (1σ).
 
 ### How populations are measured
 
