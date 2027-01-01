@@ -51,14 +51,14 @@ if experiment in ("T2star", "T2echo"):
     plus, minus = sign > 0, sign < 0
     t = sweep_values[plus] / 1000
     y, dy = p2[plus] - p2[minus], np.hypot(dp2[plus], dp2[minus])
-    y_label = "Ramsey signal $p_2^+ - p_2^-$"
+    y_label = "Ramsey signal $P_2^+ - P_2^-$"
     if experiment == "T2echo":  # with + the echo ends in |1>, so turn it over
-        y, y_label = -y, "Echo signal $p_2^- - p_2^+$"
+        y, y_label = -y, "Echo signal $P_2^- - P_2^+$"
 elif experiment in ("Tr", "fid"):
     # p2 - p1 swings around 0 even while the qubit slowly decays to |0>
     t = sweep_values / 1000 if experiment == "Tr" else sweep_values
     y, dy = p2 - p1, np.sqrt(dp1**2 + dp2**2 - 2 * cov_p1p2)
-    y_label = "$p_2 - p_1$" if experiment == "Tr" else "$p_2 - p_1$ and $p_0$"
+    y_label = "$P_2 - P_1$" if experiment == "Tr" else "$P_2 - P_1$ and $P_0$"
 elif experiment == "T1":
     # p1 and p2 are fitted together, one after the other in one long list
     t = np.concatenate([sweep_values, sweep_values]) / 1000
@@ -339,9 +339,9 @@ elif experiment == "fid":
     handles = []
     for part, color, marker, label in PARITIES:
         handles.append(ax.errorbar(t[part], y[part], yerr=dy[part], fmt=marker, lw=0.8,
-                                   color=color, label=f"{label}, $p_2 - p_1$"))
+                                   color=color, label=f"{label}, $P_2 - P_1$"))
         ax.plot(t[part], fitted[part], "k", zorder=5)
-    handles.append(ax.errorbar(t, p0, yerr=dp0, fmt="^", ms=3, lw=0.8, color="0.6", label="$p_0$"))
+    handles.append(ax.errorbar(t, p0, yerr=dp0, fmt="^", ms=3, lw=0.8, color="0.6", label="$P_0$"))
     fit, = ax.plot(t_fine, leak(t_fine, *leak_params), "k", zorder=5, label="Fits")
 elif experiment == "Tr":
     handles = [ax.errorbar(t, y, yerr=dy, fmt="o", ms=2, lw=0.5, alpha=0.6, label="Data")]
@@ -367,8 +367,8 @@ fig.savefig(output_path + ".png")
 # 2) residuals
 fig, ax = plt.subplots(figsize=(7, 2.6))
 if experiment == "T1":
-    ax.plot(sweep_values / 1000, residuals[:len(sweep_values)], "s", color="C1", label="$p_1$")
-    ax.plot(sweep_values / 1000, residuals[len(sweep_values):], "^", color="C2", label="$p_2$")
+    ax.plot(sweep_values / 1000, residuals[:len(sweep_values)], "s", color="C1", label="$P_1$")
+    ax.plot(sweep_values / 1000, residuals[len(sweep_values):], "^", color="C2", label="$P_2$")
     ax.legend(ncols=2)
 elif experiment == "fid":
     for part, color, marker, label in PARITIES:

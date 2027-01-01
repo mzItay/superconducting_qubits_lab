@@ -158,7 +158,7 @@ for part, color, marker, label in PARITIES:
                    label="Fit")
 ax.set_ylim(-0.05, 1.1)
 ax.set_xlabel(r"Number of $\pi$ pulses $N$")
-ax.set_ylabel("Population $p_1$")
+ax.set_ylabel("Population $P_1$")
 ax.set_title(rf"{qubit} $\pi$-pulse fidelity: repeated $\pi$ pulses")
 ax.legend(handles=[*handles, fit])
 fig.savefig(output_path + ".png")

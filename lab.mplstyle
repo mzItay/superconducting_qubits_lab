@@ -17,9 +17,9 @@ savefig.dpi: 200
 # A serif font that matches the formulas, and a LaTeX report
 font.family: STIXGeneral
 mathtext.fontset: stix
-font.size: 13
-axes.titlesize: 14
-legend.fontsize: 11
+font.size: 16
+axes.titlesize: 16
+legend.fontsize: 13.5
 legend.framealpha: 0.9
 
 lines.linewidth: 1.3

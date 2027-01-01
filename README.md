@@ -1,4 +1,4 @@
-# Relaxation times of superconducting qubits and their implications to the limits of quantum computing
+# Relaxation times of superconducting qubits and their implications for the limits of quantum computing
 
 ## Abstract
 

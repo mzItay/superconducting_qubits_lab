@@ -144,7 +144,7 @@ fig, axes = plt.subplot_mosaic([["(a)", "(a)"], ["(b)", "(c)"]], figsize=(7, 6.5
 for name, ax in axes.items():
     ax.set_title(name, loc="left")
     ax.set_xlabel(x_label)
-    ax.set_ylabel("Population $p_1$")
+    ax.set_ylabel("Population $P_1$")
     ax.set_ylim(-0.05, 1.25)
 top = axes["(a)"]
 data = top.errorbar(lengths_us, p1, yerr=dp1, fmt="o", ms=2, lw=0.5, alpha=0.6, label="Data")
@@ -155,9 +155,9 @@ top.plot(t_fine, midline - envelope, "k", zorder=5)
 top.legend(handles=[data, fit], loc="upper right", ncols=2)
 for ax, part in [(axes["(b)"], lengths_us <= 2), (axes["(c)"], lengths_us >= lengths_us[-1] - 2)]:
     t_fine = np.linspace(lengths_us[part][0], lengths_us[part][-1], 1000)
-    data = ax.errorbar(lengths_us[part], p1[part], yerr=dp1[part], fmt="o", label="Data")
+    ax.errorbar(lengths_us[part], p1[part], yerr=dp1[part], fmt="o")
     fit, = ax.plot(t_fine, rabi(t_fine, *params), "k", zorder=5, label="Damped cosine fit")
-axes["(b)"].legend(handles=[data, fit], loc="upper right", ncols=2)
+axes["(b)"].legend(handles=[fit], loc="upper right")
 fig.suptitle(f"{qubit} Rabi decay under a long drive")
 fig.savefig(output_path + ".png")
 

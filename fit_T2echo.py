@@ -146,10 +146,10 @@ t_fine = np.linspace(taus_us[0], taus_us[-1], 1000)
 fig, ax = plt.subplots()
 data = ax.errorbar(taus_us, p1, yerr=dp1, fmt="o", label="Data")
 fit, = ax.plot(t_fine, echo(t_fine, *params), "k", zorder=5, label="Exponential fit")
-half = ax.axhline(0.5, color="0.4", lw=1, ls="--", label="$p_1 = 1/2$")  # no coherence left
+half = ax.axhline(0.5, color="0.4", lw=1, ls="--", label="$P_1 = 1/2$")  # no coherence left
 ax.set_ylim(-0.05, 1.1)
 ax.set_xlabel(x_label)
-ax.set_ylabel("Population $p_1$")
+ax.set_ylabel("Population $P_1$")
 ax.set_title(f"{qubit} coherence ($T_2$): Hahn echo")
 ax.legend(handles=[data, fit, half], loc="upper right")
 fig.savefig(output_path + ".png")
