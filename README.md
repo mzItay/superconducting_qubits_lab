@@ -231,7 +231,6 @@ populations:
 
 - **The errors are fit errors only.** They do not include slow changes of the qubit between measurements, such as a drift
   of f01.
-- **Two frequencies.** The Ramsey fringes show a second, weaker value of f01, 30 kHz below the main one. The f01 that
-  `fit_T2star.py` reports is the weighted average of the two.
+- **Two frequencies.** The Ramsey fringes show a second, weaker value of f01, 30 kHz below the main one.
 - **f_r depends on the readout power.** It was measured at 10% of the normal readout amplitude, because a stronger tone
   shifts the resonance. The width of the dip comes mostly from the short readout pulse, not from the resonator.
